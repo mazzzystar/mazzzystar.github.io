@@ -3139,15 +3139,67 @@ html.dark-mode .nav-avatar {
   -webkit-flex-shrink: 0;
   flex-shrink: 0;
 }
-.article-nav-link-wrap,
 #footer,
 #footer a {
   font-family: var(--tm-sans);
   font-size: 13px;
   color: var(--tm-faint);
 }
-.article-nav-link-wrap .article-nav-title {
+html #container #article-nav {
+  display: -webkit-box;
+  display: -moz-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: box;
+  display: flex;
+  -webkit-box-pack: justify;
+  -moz-box-pack: justify;
+  -ms-flex-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  gap: 40px;
+  margin: 48px 0 0;
+}
+html #container #article-nav:before,
+html #container #article-nav:after {
+  display: none;
+}
+html #container #article-nav .article-nav-link-wrap {
+  float: none;
+  width: auto;
+  max-width: 46%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'Chinese', biaodian, serif;
+  color: var(--tm-ink);
+  text-decoration: none;
+}
+html #container #article-nav .article-nav-link-wrap:hover .article-nav-title {
   color: var(--tm-soft);
+}
+html #container #article-nav #article-nav-newer {
+  text-align: left;
+}
+html #container #article-nav #article-nav-older {
+  text-align: right;
+  margin-left: auto;
+}
+html #container #article-nav .article-nav-caption {
+  display: block;
+  margin: 0;
+  font-family: var(--tm-sans);
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tm-faint);
+}
+html #container #article-nav .article-nav-title {
+  margin-top: 6px;
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--tm-ink);
 }
 #nav-outer {
   -webkit-transition: -webkit-transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -3169,4 +3221,67 @@ html.dark-mode .nav-avatar {
     -ms-transition: none;
     transition: none;
   }
+}
+html #container #nav-outer .lang-switch {
+  color: var(--tm-soft) !important;
+  font-size: 16.5px;
+}
+html #container #nav-outer .lang-switch:hover {
+  color: var(--tm-ink) !important;
+  background: none !important;
+}
+@media screen and (min-width: 471px) {
+  html #container #nav-outer .dark-mode-toggle,
+  html #container #nav-outer .lang-switch {
+    padding: 20px 15px !important;
+  }
+}
+.archive-article-title {
+  font-size: 18.5px;
+}
+html #container .archive-article-title {
+  color: var(--tm-ink);
+}
+html #container .archive-article-title:hover {
+  color: var(--tm-soft);
+}
+.article-type-thoughts .thought .thought-content {
+  font-size: 18.5px;
+  line-height: 1.85;
+}
+.article-type-thoughts .thought .thought-timestamp {
+  font-size: 13px;
+}
+.article-type-thoughts .thoughts-abstract p {
+  font-size: 16.5px;
+}
+html #container .thoughts-years {
+  font-size: 16.5px;
+  color: var(--tm-faint);
+}
+html #container .thoughts-years a {
+  color: var(--tm-faint);
+}
+html #container .thoughts-years a:hover {
+  color: var(--tm-ink);
+}
+html #container .thoughts-years .current {
+  color: var(--tm-ink);
+}
+html #container .thoughts-more {
+  font-size: 16.5px;
+  color: var(--tm-faint);
+}
+html #container .thoughts-more:hover {
+  color: var(--tm-ink);
+}
+html #container .article-entry .caption {
+  font-size: 16.5px;
+  color: var(--tm-soft);
+}
+html #container #footer {
+  color: var(--tm-faint);
+}
+#footer-info {
+  font-size: 13px;
 }

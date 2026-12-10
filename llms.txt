@@ -1,4 +1,4 @@
-# TL;DR — blog of Ke Fang (mazzzystar)
+# 碎瓜 Ke Fang — blog of Ke Fang (mazzzystar)
 
 > Personal blog of Ke Fang (碎瓜 / mazzzystar), indie developer of Queryable (寻隐) and Whisper Notes.
 > Essays on AI, LLMs, indie apps and life, written in Chinese and English.

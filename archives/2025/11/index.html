@@ -23,7 +23,7 @@
     
 
       <!-- 预加载关键资源 -->
-      <link rel="preload" href="/css/style.css?v=283b9ed75d1b" as="style">
+      <link rel="preload" href="/css/style.css?v=60485b3b62e8" as="style">
 
       <!-- CJK subsets load on demand: Apple devices use the system Songti SC and never fetch them -->
       <link rel="stylesheet" href="/css/font-subset.css?v=6cb167bd">
@@ -49,7 +49,7 @@
 
           <!-- RSS Feed -->
           
-            <link rel="alternate" type="application/atom+xml" title="TL;DR"
+            <link rel="alternate" type="application/atom+xml" title="碎瓜 Ke Fang"
               href="../../../atom.xml">
             
 
@@ -60,6 +60,9 @@
                     </title>
                     <meta name="viewport" content="width=device-width, initial-scale=1">
                     <meta name="author" content="Ke Fang">
+                    <link rel="author" href="https://mazzzystar.com/about/">
+                    <link rel="me" href="https://github.com/mazzzystar">
+                    <link rel="me" href="https://x.com/immazzystar">
                     
                               
 
@@ -74,7 +77,7 @@
                                   <meta property="og:url" content="https://mazzzystar.com/archives/2025/11/">
                                   <meta property="og:image" content="https://mazzzystar.com/images/og-default.jpg">
                                   <meta property="og:description" content="">
-                                  <meta property="og:site_name" content="TL;DR">
+                                  <meta property="og:site_name" content="碎瓜">
                                   <meta property="og:locale" content="zh_CN">
                                   <meta property="article:author" content="Ke Fang">
                                   
@@ -94,12 +97,13 @@
                                                 
 
                                               <!-- Stylesheets -->
-                                              <link rel="stylesheet" href="/css/style.css?v=283b9ed75d1b">
+                                              <link rel="stylesheet" href="/css/style.css?v=60485b3b62e8">
                                               <link rel="stylesheet" href="/dark-mode.css?v=20261210">
 
                                                   
 
-                                                  <!-- Structured Data -->
+                                                  <!-- Structured Data: one Person (the author and publisher) referenced by every page. -->
+                                                  
                                                   
 
                                                       <!-- Dark mode FOUC prevention -->
@@ -140,7 +144,7 @@
     
 
         
-          <div class="nav-wordmark"><a href="/">TL;DR</a></div>
+          <div class="nav-wordmark"><a href="/"><img class="nav-avatar" src="/avatar.jpg" alt="碎瓜 Ke Fang" width="30" height="30"></a></div>
         
 
         
@@ -199,7 +203,7 @@
       
   
       
-        <h3 itemprop="name">
+        <h3>
           <a class="archive-article-title" href="/the-key-to-the-problem-is-to-find-the-key-problem">
             The Key to the Problem is to Find the Key Problem
           </a>
@@ -210,7 +214,7 @@
 
         <div class="archive-article-line"></div>
         <a href="/the-key-to-the-problem-is-to-find-the-key-problem" class="archive-article-date">
-  <time class="dt-published" datetime="2025-11-03T17:55:54.000Z" itemprop="datePublished">2025-11-03</time>
+  <time class="dt-published" datetime="2025-11-03T17:55:54.000Z">2025-11-03</time>
 </a>
 
     </header>
@@ -270,19 +274,36 @@ Powered by <a href="https://hexo.io/" target="_blank">Hexo</a> and <a href="http
 
           <!-- Dark Mode Toggle -->
           <script>
+            // Light or dark follows the system unless the reader chose the other
+            // one with the toggle. A choice that matches the system is not stored,
+            // so the page keeps following the system (e.g. macOS switching at dusk).
             (function() {
-              var darkMode = localStorage.getItem('dark_mode');
-              if (darkMode === null) {
-                darkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-              } else {
-                darkMode = darkMode === 'true';
+              var media = window.matchMedia('(prefers-color-scheme: dark)');
+              function stored() {
+                var value = localStorage.getItem('dark_mode');
+                return value === null ? null : value === 'true';
               }
-              if (darkMode) document.documentElement.classList.add('dark-mode');
+              function apply(dark) {
+                document.documentElement.classList.toggle('dark-mode', dark);
+              }
+              var darkMode = stored();
+              if (darkMode === null) darkMode = media.matches;
+              apply(darkMode);
+
+              function onSystemChange(event) {
+                if (stored() === null) {
+                  darkMode = event.matches;
+                  apply(darkMode);
+                }
+              }
+              if (media.addEventListener) media.addEventListener('change', onSystemChange);
+              else if (media.addListener) media.addListener(onSystemChange);
 
               window.toggleDarkMode = function() {
                 darkMode = !darkMode;
-                document.documentElement.classList.toggle('dark-mode', darkMode);
-                localStorage.setItem('dark_mode', darkMode);
+                apply(darkMode);
+                if (darkMode === media.matches) localStorage.removeItem('dark_mode');
+                else localStorage.setItem('dark_mode', darkMode);
               };
             })();
           </script>

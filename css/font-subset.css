@@ -53,7 +53,7 @@
 }
 
 .article, .article-entry {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Chinese', 'ChineseFallback', biaodian, serif;
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', 'Chinese', 'ChineseFallback', biaodian, serif;
   text-rendering: optimizeLegibility;
 }
 

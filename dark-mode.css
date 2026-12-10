@@ -388,3 +388,64 @@ html.dark-mode .thoughts-more {
 html.dark-mode .thoughts-more:hover {
   color: #faf9f6;
 }
+
+/* ============================================
+   Paper and ink — dark (2026-12)
+   The light rules live in themes/mashiro/source/css/_partial/paper.styl and
+   read these variables; the rules below supersede the older dark colours for
+   the elements that design restyled. Body text is a step softer than the
+   #faf9f6 headings, as in light mode.
+   ============================================ */
+html.dark-mode {
+  --tm-ink: #F3F1EC;
+  --tm-body: #E2DED5;
+  --tm-soft: #B3AD9F;
+  --tm-faint: #8E887C;
+  --tm-rule: rgba(250, 249, 246, 0.09);
+  --tm-rule-strong: rgba(250, 249, 246, 0.22);
+}
+html.dark-mode .article-entry,
+html.dark-mode .article-entry p,
+html.dark-mode .article-entry li {
+  color: var(--tm-body);
+}
+html.dark-mode .article-title,
+html.dark-mode .article-title a,
+html.dark-mode .nav-wordmark a,
+html.dark-mode .archive-article-title {
+  color: var(--tm-ink);
+}
+html.dark-mode .main-nav-link {
+  color: var(--tm-soft);
+}
+html.dark-mode .main-nav-link:hover,
+html.dark-mode .archive-article-title:hover {
+  color: var(--tm-ink);
+}
+html.dark-mode .article-date,
+html.dark-mode .archive-year,
+html.dark-mode .archive-article-date {
+  color: var(--tm-faint);
+}
+html.dark-mode .article-entry a {
+  color: var(--tm-ink);
+  text-decoration-color: var(--tm-rule-strong);
+}
+html.dark-mode .article-type-thoughts .thoughts-abstract {
+  background: none;
+  border-left-color: var(--tm-rule-strong);
+  color: var(--tm-soft);
+}
+html.dark-mode .article-type-thoughts .thought {
+  background: none;
+  border-top-color: var(--tm-rule);
+}
+html.dark-mode .article-type-thoughts .thought-content {
+  color: var(--tm-body);
+}
+html.dark-mode .article-type-thoughts .thought-timestamp {
+  color: var(--tm-faint);
+}
+html.dark-mode .article-type-thoughts .thought a {
+  color: var(--tm-ink);
+}

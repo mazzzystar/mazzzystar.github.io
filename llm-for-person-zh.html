@@ -23,11 +23,10 @@
     
 
       <!-- 预加载关键资源 -->
-      <link rel="preload" href="/css/style.css?v=c8acb04fe68e" as="style">
+      <link rel="preload" href="/css/style.css?v=283b9ed75d1b" as="style">
 
-      <!-- 预加载首屏字体子集，其他字体懒加载 -->
-      <link rel="preload" href="/fonts/subsets/FZSSJW.woff2?v=4855bae1" as="font" type="font/woff2" crossorigin>
-      <link rel="stylesheet" href="/css/font-subset.css?v=887eb622">
+      <!-- CJK subsets load on demand: Apple devices use the system Songti SC and never fetch them -->
+      <link rel="stylesheet" href="/css/font-subset.css?v=6cb167bd">
 
       <!-- 条件加载 MathJax -->
       
@@ -109,8 +108,8 @@
                                                 
 
                                               <!-- Stylesheets -->
-                                              <link rel="stylesheet" href="/css/style.css?v=c8acb04fe68e">
-                                              <link rel="stylesheet" href="/dark-mode.css?v=20260718">
+                                              <link rel="stylesheet" href="/css/style.css?v=283b9ed75d1b">
+                                              <link rel="stylesheet" href="/dark-mode.css?v=20261210">
 
                                                   
 
@@ -185,6 +184,10 @@
     
 
         
+          <div class="nav-wordmark"><a href="/">TL;DR</a></div>
+        
+
+        
           <a class="main-nav-link" href="/">
             Home
           </a>
@@ -221,25 +224,10 @@
                   
   </nav>
 </div>
-<div id="header-title">
-  <h1 id="logo-wrap">
-    <a href="/" id="logo">
-      TL;DR
-    </a>
-  </h1>
-  
-</div>
 
           <div id="content" class="outer">
             <section id="main"><article id="post-llm-for-person-zh" class="h-entry article article-type-post"
   data-lang="zh" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/llm-for-person-zh" class="article-date">
-  <time class="dt-published" datetime="2023-05-10T16:50:15.000Z" itemprop="datePublished">2023-05-10</time>
-</a>
-
-      
-  </div>
   <div class="article-inner">
     
       
@@ -256,6 +244,13 @@
 
         </header>
         
+          <div class="article-meta">
+            <a href="/llm-for-person-zh" class="article-date">
+  <time class="dt-published" datetime="2023-05-10T16:50:15.000Z" itemprop="datePublished">2023-05-10</time>
+</a>
+
+              
+          </div>
           
             <div class="e-content article-entry" itemprop="articleBody">
                 
@@ -406,7 +401,15 @@ Powered by <a href="https://hexo.io/" target="_blank">Hexo</a> and <a href="http
 
           <!-- Language Switch -->
           <script>
-            let currentLang = localStorage.getItem('blog_language') || ((navigator.language || '').startsWith('zh') ? 'zh' : 'en');
+            let currentLang = localStorage.getItem('blog_language') || (function () {
+              var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+              for (var i = 0; i < prefs.length; i++) {
+                var l = String(prefs[i] || '').toLowerCase();
+                if (l.indexOf('zh') === 0) return 'zh';
+                if (l.indexOf('en') === 0) return 'en';
+              }
+              return 'en';
+            })();
 
             document.addEventListener('DOMContentLoaded', function () {
               // 检查是否在首页

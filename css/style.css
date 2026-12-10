@@ -2952,7 +2952,7 @@ body {
   font-synthesis: none;
 }
 #content {
-  width: auto;
+  width: 100%;
   max-width: 700px;
   padding: 104px 20px 0;
   -webkit-box-sizing: border-box;
@@ -2960,8 +2960,32 @@ body {
   box-sizing: border-box;
 }
 #nav-outer .outer {
-  width: auto;
-  max-width: 760px;
+  width: 100%;
+  max-width: 700px;
+  padding: 0 20px;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+#nav-outer #main-nav > :last-child {
+  margin-right: -15px;
+}
+@media screen and (max-width: 470px) {
+  #nav-outer .main-nav-space-between {
+    -webkit-box-flex: 1;
+    -moz-box-flex: 1;
+    -ms-box-flex: 1;
+    box-flex: 1;
+    -webkit-flex-grow: 1;
+    flex-grow: 1;
+  }
+  #nav-outer .dark-mode-toggle {
+    margin-right: -5px;
+  }
+  #nav-outer .lang-switch {
+    margin-left: 5px;
+    padding-right: 0 !important;
+  }
 }
 @media screen and (max-width: 560px) {
   #content {
@@ -2970,7 +2994,7 @@ body {
 }
 .nav-wordmark {
   margin: 0 18px 0 0;
-  padding-left: 4px;
+  padding-left: 0;
   font-size: 0;
   line-height: 1;
 }
@@ -3111,6 +3135,9 @@ html.dark-mode .nav-avatar {
   font-size: 13px;
   color: var(--tm-faint);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
 }
 .article-nav-link-wrap,
 #footer,
@@ -3121,4 +3148,25 @@ html.dark-mode .nav-avatar {
 }
 .article-nav-link-wrap .article-nav-title {
   color: var(--tm-soft);
+}
+#nav-outer {
+  -webkit-transition: -webkit-transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+  -moz-transition: -moz-transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+  -ms-transition: -ms-transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+#nav-outer.nav-hidden {
+  -webkit-transform: translateY(-100%);
+  -moz-transform: translateY(-100%);
+  -ms-transform: translateY(-100%);
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  #nav-outer {
+    -webkit-transition: none;
+    -moz-transition: none;
+    -ms-transition: none;
+    transition: none;
+  }
 }

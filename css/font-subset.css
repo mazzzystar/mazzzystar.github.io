@@ -7,7 +7,7 @@
   font-family: 'Chinese';
   font-style: normal;
   font-weight: normal;
-  src: local('FZSSJW'), url("/fonts/subsets/FZSSJW.woff2?v=a8e33d28") format('woff2');
+  src: local('FZSSJW'), url("/fonts/subsets/FZSSJW.woff2?v=4855bae1") format('woff2');
   font-display: swap;
   unicode-range: U+3000-303F, U+4E00-9FFF, U+3400-4DBF, U+F900-FAFF;
 }
@@ -17,7 +17,7 @@
   font-family: 'Chinese';
   font-style: italic;
   font-weight: normal;
-  src: local('FZKTJW'), url("/fonts/subsets/FZKTJW.woff2?v=b0d3922a") format('woff2');
+  src: local('FZKTJW'), url("/fonts/subsets/FZKTJW.woff2?v=53386c3d") format('woff2');
   font-display: swap;
   unicode-range: U+3000-303F, U+4E00-9FFF, U+3400-4DBF, U+F900-FAFF;
 }
@@ -27,7 +27,7 @@
   font-family: 'ChineseKai';
   font-style: normal;
   font-weight: normal;
-  src: local('FZKTJW'), url("/fonts/subsets/FZKTJW.woff2?v=b0d3922a") format('woff2');
+  src: local('FZKTJW'), url("/fonts/subsets/FZKTJW.woff2?v=53386c3d") format('woff2');
   font-display: swap;
   unicode-range: U+3000-303F, U+4E00-9FFF, U+3400-4DBF, U+F900-FAFF;
 }
@@ -37,7 +37,7 @@
   font-family: 'Chinese';
   font-style: normal;
   font-weight: bold;
-  src: local('FZHTJW'), url("/fonts/subsets/FZHTJW.woff2?v=a499f02b") format('woff2');
+  src: local('FZHTJW'), url("/fonts/subsets/FZHTJW.woff2?v=e4576de5") format('woff2');
   font-display: swap;
   unicode-range: U+3000-303F, U+4E00-9FFF, U+3400-4DBF, U+F900-FAFF;
 }
@@ -47,7 +47,7 @@
   font-family: 'ChineseMono';
   font-style: normal;
   font-weight: normal;
-  src: local('HYFangSongJ'), url("/fonts/subsets/HYFangSongJ.woff2?v=e175b336") format('woff2');
+  src: local('HYFangSongJ'), url("/fonts/subsets/HYFangSongJ.woff2?v=7bdc21e5") format('woff2');
   font-display: swap;
   unicode-range: U+3000-303F, U+4E00-9FFF, U+3400-4DBF, U+F900-FAFF;
 }

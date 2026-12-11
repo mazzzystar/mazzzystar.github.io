@@ -23,7 +23,7 @@
     
 
       <!-- 预加载关键资源 -->
-      <link rel="preload" href="/css/style.css?v=168b5bfcb4ee" as="style">
+      <link rel="preload" href="/css/style.css?v=fb3a68018425" as="style">
 
       <!-- CJK subsets load on demand: Apple devices use the system Songti SC and never fetch them -->
       <link rel="stylesheet" href="/css/font-subset.css?v=3f917989">
@@ -49,9 +49,14 @@
 
           <!-- RSS Feed -->
           
-            <link rel="alternate" type="application/atom+xml" title="碎瓜 Ke Fang"
-              href="atom.xml">
+          
             
+            <link rel="alternate" type="application/atom+xml" title="碎瓜 Ke Fang" href="/atom.xml">
+            
+            
+            <link rel="alternate" type="application/atom+xml" title="Ke Fang (English)" href="/atom-en.xml">
+            
+          
 
                   
 
@@ -100,7 +105,7 @@
                                                 
 
                                               <!-- Stylesheets -->
-                                              <link rel="stylesheet" href="/css/style.css?v=168b5bfcb4ee">
+                                              <link rel="stylesheet" href="/css/style.css?v=fb3a68018425">
                                               <link rel="stylesheet" href="/dark-mode.css?v=20261210">
 
                                                   
@@ -180,8 +185,10 @@
 
                 <!-- RSS icon -->
                 
+                  
                   <a id="nav-rss-link" class="nav-icon" href="/atom.xml"
-                    title="RSS 订阅"></a>
+                    title="RSS 订阅"
+                    data-rss-zh="/atom.xml" data-rss-en="/atom-en.xml"></a>
                   
   </nav>
 </div>
@@ -211,7 +218,7 @@
                                                     </a>
                                                     <div class="archive-article-line"></div>
                                                     <span class="archive-article-date">
-                                                        2026-12-11
+                                                        2026-12-10
                                                     </span>
                                                 </header>
                                             </div>
@@ -266,6 +273,24 @@
                                                     <div class="archive-article-line"></div>
                                                     <span class="archive-article-date">
                                                         2026-07-06
+                                                    </span>
+                                                </header>
+                                            </div>
+                                        </article>
+                                        
+        
+            
+
+                                        <article class="archive-article archive-type-post"
+                                            data-lang="en">
+                                            <div class="archive-article-inner">
+                                                <header class="archive-article-header">
+                                                    <a href="/setlog-en" class="archive-article-title">
+                                                        Korea&#39;s Viral Setlog: Why There Are No New Social Giants
+                                                    </a>
+                                                    <div class="archive-article-line"></div>
+                                                    <span class="archive-article-date">
+                                                        2026-04-27
                                                     </span>
                                                 </header>
                                             </div>
@@ -1107,7 +1132,18 @@ Powered by <a href="https://hexo.io/" target="_blank">Hexo</a> and <a href="http
               if (switchBtn) {
                 switchBtn.textContent = currentLang === 'zh' ? 'EN' : '中文';
               }
+              syncRssLink();
             }
+
+            // The RSS icon offers the feed in the reader's language; a post's
+            // icon is fixed to the post's own language (data-fixed).
+            function syncRssLink() {
+              var link = document.getElementById('nav-rss-link');
+              if (link && !link.hasAttribute('data-fixed')) {
+                link.href = currentLang === 'en' ? link.getAttribute('data-rss-en') : link.getAttribute('data-rss-zh');
+              }
+            }
+            document.addEventListener('DOMContentLoaded', syncRssLink);
           </script>
 
           <script>

@@ -473,7 +473,7 @@ body {
   overflow: hidden;
 }
 #wrap {
-  height: 100%;
+  min-height: 100%;
   width: 100%;
   position: absolute;
   top: 0;
@@ -498,6 +498,10 @@ body {
 }
 .mobile-nav-on #wrap {
   left: 50%;
+}
+#wrap > * {
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
 }
 #main-404 {
   font-size: 40px;

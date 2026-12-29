@@ -6,6 +6,7 @@
 
 ## Posts
 
+- [公共善意](https://mazzzystar.com/public-goodwill) (2026-12-27, zh)
 - [Important Problems](https://mazzzystar.com/important-problems) (2026-12-10, en): AlterEgo, CLIP, AlphaGo, a $4 microphone in a face mask: on choosing problems that mattered a thousand years ago, and my own unfinished attempt at silent speech.
 - [重要的问题](https://mazzzystar.com/important-questions) (2026-12-10, zh)
 - [The People Fable Left Behind](https://mazzzystar.com/fable-5-en) (2026-07-08, en): Fable 5 is the first model whose limits I can't feel. Some people have no access, most can't afford it — but the divide it creates runs deeper than price.

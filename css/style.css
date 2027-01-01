@@ -2641,9 +2641,13 @@ a.article-title:hover {
   margin: 0.6em 0;
 }
 .article-type-thoughts .thoughts-year-divider {
-  color: var(--tm-faint);
-  font-family: var(--tm-sans);
-  font-size: 13px;
+  margin: 68px 0 18px;
+  font-family: inherit;
+  font-size: 32px;
+  font-weight: normal;
+  line-height: 1.2;
+  color: var(--tm-ink);
+  font-variant-numeric: lining-nums;
 }
 @media (max-width: 768px) {
   .article-type-thoughts .thought {
@@ -2651,6 +2655,10 @@ a.article-title:hover {
   }
   .article-type-thoughts .thought .thought-content {
     font-size: 16.5px;
+  }
+  .article-type-thoughts .thoughts-year-divider {
+    margin: 54px 0 16px;
+    font-size: 28px;
   }
 }
 #main-nav-toggle {
@@ -2892,34 +2900,6 @@ html[lang="en"] .article-entry blockquote {
 }
 .article-entry .highlight:not(.is-collapsed) .code-expand-bar {
   border-bottom: 1px solid rgba(183,181,172,0.35);
-}
-.thoughts-year-divider {
-  display: -webkit-box;
-  display: -moz-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: box;
-  display: flex;
-  -webkit-box-align: center;
-  -moz-box-align: center;
-  -ms-flex-align: center;
-  -webkit-align-items: center;
-  align-items: center;
-  gap: 14px;
-  margin: 2.6em 0 1.6em;
-  color: #a29d95;
-  font-size: 0.9em;
-}
-.thoughts-year-divider:before,
-.thoughts-year-divider:after {
-  content: "";
-  -webkit-box-flex: 1;
-  -moz-box-flex: 1;
-  box-flex: 1;
-  -webkit-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-  border-top: 1px solid rgba(183,181,172,0.4);
 }
 .thoughts-more {
   display: block;
